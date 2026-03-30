@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibento – Student Event Discovery Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 class="logo">Ibento</h1>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="events">Events</a>
+                <a href="#" class="nav-link" data-page="my-events">My Events</a>
+                <a href="#" class="nav-link" data-page="admin">Admin Panel</a>
+                <div class="auth-buttons">
+                    <button class="btn btn-secondary" id="logoutBtn" style="display:none;">Logout</button>
+                    <button class="btn btn-primary" id="loginBtnNav" data-page="login">Login/Register</button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Ibento</h1>
+                        <p class="hero-subtitle">Student Event Discovery Platform</p>
+                        <p class="hero-description">Connect with students, discover events, and make your college life unforgettable</p>
+                        <button class="btn btn-primary btn-large" onclick="navigateTo('events')">Explore Events</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="features-section">
+                <div class="container">
+                    <h2 class="section-title">Why Ibento?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <h3>Find Events</h3>
+                            <p>Discover hackathons, workshops, technical events, and cultural fests from multiple colleges in one place.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">👥</div>
+                            <h3>Find Teammates</h3>
+                            <p>Connect with other students and build teams for competitions and hackathons.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Stay Updated</h3>
+                            <p>Get instant notifications and countdowns for events you're interested in.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📱</div>
+                            <h3>Share Events</h3>
+                            <p>Upload and share events from your college with the wider student community.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <div class="container">
+                    <h2 class="section-title">How It Works</h2>
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3>Register</h3>
+                            <p>Create your student profile with your college and department.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3>Discover</h3>
+                            <p>Browse events from your college and others using smart filters.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3>Engage</h3>
+                            <p>Mark interest, bookmark events, and find teammates for activities.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h3>Share</h3>
+                            <p>Upload events from your college for other students to discover.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Login/Register Page -->
+        <section id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2 id="authTitle">Register</h2>
+                    
+                    <!-- Registration Form -->
+                    <form id="registerForm" class="auth-form" style="display: block;">
+                        <div class="form-group">
+                            <label for="regName">Full Name</label>
+                            <input type="text" id="regName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regNumber">Register Number</label>
+                            <input type="text" id="regNumber" placeholder="e.g., 21CS001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="college">College</label>
+                            <select id="college" required>
+                                <option value="">Select your college</option>
+                                <option value="MIT">MIT - Manipal Institute of Technology</option>
+                                <option value="NIT">NIT Rourkee</option>
+                                <option value="BITS">BITS Pilani</option>
+                                <option value="IIT-B">IIT Bombay</option>
+                                <option value="VIT">VIT Vellore</option>
+                                <option value="IIIT-H">IIIT Hyderabad</option>
+                                <option value="DTU">DTU Delhi</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" required>
+                                <option value="">Select your department</option>
+                                <option value="CSE">Computer Science Engineering</option>
+                                <option value="ECE">Electronics & Communications</option>
+                                <option value="ME">Mechanical Engineering</option>
+                                <option value="CE">Civil Engineering</option>
+                                <option value="EE">Electrical Engineering</option>
+                                <option value="BIOTECH">Biotechnology</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Academic Year</label>
+                            <select id="year" required>
+                                <option value="">Select your year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </div>
+                        <div id="regError" class="error-message"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Register</button>
+                        <p class="auth-toggle">Already registered? <a href="#" onclick="toggleAuthForm(event)">Login here</a></p>
+                    </form>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="loginName">Full Name</label>
+                            <input type="text" id="loginName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginRegNumber">Register Number</label>
+                            <input type="text" id="loginRegNumber" placeholder="e.g., 21CS001" required>
+                        </div>
+                        <div id="loginError" class="error-message"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        <p class="auth-toggle">Don't have an account? <a href="#" onclick="toggleAuthForm(event)">Register here</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Page (Discovery) -->
+        <section id="events-page" class="page">
+            <div class="container">
+                <h2 class="page-title">Discover Events</h2>
+                
+                <div class="dashboard-header" id="dashboardHeader" style="display: none;">
+                    <button class="btn btn-primary" onclick="navigateTo('upload-event')">+ Upload Event</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="collegeFilter">College:</label>
+                        <select id="collegeFilter" onchange="applyFilters()">
+                            <option value="">All Colleges</option>
+                            <option value="MIT">MIT</option>
+                            <option value="NIT">NIT Rourkee</option>
+                            <option value="BITS">BITS Pilani</option>
+                            <option value="IIT-B">IIT Bombay</option>
+                            <option value="VIT">VIT Vellore</option>
+                            <option value="IIIT-H">IIIT Hyderabad</option>
+                            <option value="DTU">DTU Delhi</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <div class="category-tabs">
+                            <button class="tab-btn active" data-category="" onclick="filterByCategory(event, '')">All</button>
+                            <button class="tab-btn" data-category="hackathon" onclick="filterByCategory(event, 'hackathon')">Hackathon</button>
+                            <button class="tab-btn" data-category="workshop" onclick="filterByCategory(event, 'workshop')">Workshop</button>
+                            <button class="tab-btn" data-category="technical" onclick="filterByCategory(event, 'technical')">Technical</button>
+                            <button class="tab-btn" data-category="cultural" onclick="filterByCategory(event, 'cultural')">Cultural</button>
+                            <button class="tab-btn" data-category="competition" onclick="filterByCategory(event, 'competition')">Competition</button>
+                            <button class="tab-btn" data-category="seminar" onclick="filterByCategory(event, 'seminar')">Seminar</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="sortFilter">Sort:</label>
+                        <select id="sortFilter" onchange="applyFilters()">
+                            <option value="latest">Latest Events</option>
+                            <option value="soonest">Soonest Starting</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Events Grid -->
+                <div id="eventsGrid" class="events-grid">
+                    <!-- Events will be populated here -->
+                </div>
+                
+                <div id="noEventsMessage" class="no-events-message" style="display: none;">
+                    <p>No events found. Try adjusting your filters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details Page -->
+        <section id="event-details-page" class="page">
+            <div class="container">
+                <button class="btn btn-secondary btn-sm" onclick="navigateTo('events')">← Back to Events</button>
+                <div id="eventDetailsContent">
+                    <!-- Event details will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Event Page -->
+        <section id="upload-event-page" class="page">
+            <div class="container">
+                <h2 class="page-title">Upload Event</h2>
+                <div class="form-container">
+                    <form id="uploadEventForm" class="event-form">
+                        <div class="form-group">
+                            <label for="eventTitle">Event Title *</label>
+                            <input type="text" id="eventTitle" placeholder="e.g., Hack-O-Mania 2024" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventCollege">College Name *</label>
+                            <input type="text" id="eventCollege" placeholder="Your college name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventDate">Event Date *</label>
+                                <input type="date" id="eventDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventTime">Event Time *</label>
+                                <input type="time" id="eventTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventVenue">Venue *</label>
+                            <input type="text" id="eventVenue" placeholder="e.g., Main Auditorium" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventCategory">Category *</label>
+                            <select id="eventCategory" required>
+                                <option value="">Select category</option>
+                                <option value="hackathon">Hackathon</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="technical">Technical Event</option>
+                                <option value="cultural">Cultural Fest</option>
+                                <option value="competition">Competition</option>
+                                <option value="seminar">Seminar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDescription">Description *</label>
+                            <textarea id="eventDescription" placeholder="Describe your event..." rows="5" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventPoster">Event Poster</label>
+                            <input type="file" id="eventPoster" accept="image/*">
+                            <p class="form-hint">Upload a JPG or PNG image (max 5MB)</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventRegistration">Registration Link (Optional)</label>
+                            <input type="url" id="eventRegistration" placeholder="https://example.com/register">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="eventLookingTeam">
+                                This is a team event
+                            </label>
+                        </div>
+
+                        <div id="uploadError" class="error-message"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Upload Event</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Events/Bookmarks Page -->
+        <section id="my-events-page" class="page">
+            <div class="container">
+                <h2 class="page-title">My Events</h2>
+                
+                <div class="tabs">
+                    <button class="tab-link active" data-tab="interested-tab">Interested Events</button>
+                    <button class="tab-link" data-tab="bookmarked-tab">Bookmarked Events</button>
+                </div>
+
+                <div id="interested-tab" class="tab-content active">
+                    <div id="interestedEventsList" class="events-grid">
+                        <!-- Interested events will be populated here -->
+                    </div>
+                    <div id="noInterestedMessage" class="no-events-message" style="display: none;">
+                        <p>You haven't marked any events as interested yet.</p>
+                    </div>
+                </div>
+
+                <div id="bookmarked-tab" class="tab-content">
+                    <div id="bookmarkedEventsList" class="events-grid">
+                        <!-- Bookmarked events will be populated here -->
+                    </div>
+                    <div id="noBookmarkedMessage" class="no-events-message" style="display: none;">
+                        <p>You haven't bookmarked any events yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Page -->
+        <section id="admin-page" class="page">
+            <div class="container">
+                <h2 class="page-title">Admin Dashboard</h2>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab-link active" data-tab="stats-tab">Statistics</button>
+                    <button class="admin-tab-link" data-tab="pending-tab">Pending Events</button>
+                    <button class="admin-tab-link" data-tab="approved-tab">Approved Events</button>
+                </div>
+
+                <!-- Statistics -->
+                <div id="stats-tab" class="admin-tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Events</h3>
+                            <p class="stat-number" id="totalEventsCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Events</h3>
+                            <p class="stat-number" id="activeEventsCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Registered Students</h3>
+                            <p class="stat-number" id="registeredStudentsCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Participating Colleges</h3>
+                            <p class="stat-number" id="collegesCount">0</p>
+                        </div>
+                    </div>
+
+                    <div class="duplicate-alerts" id="duplicateAlerts">
+                        <!-- Duplicate detection will be shown here -->
+                    </div>
+                </div>
+
+                <!-- Pending Events -->
+                <div id="pending-tab" class="admin-tab-content">
+                    <div id="pendingEventsList">
+                        <!-- Pending events will be populated here -->
+                    </div>
+                    <div id="noPendingMessage" class="no-events-message" style="display: none;">
+                        <p>No pending events for review.</p>
+                    </div>
+                </div>
+
+                <!-- Approved Events -->
+                <div id="approved-tab" class="admin-tab-content">
+                    <div id="approvedEventsList" class="events-grid">
+                        <!-- Approved events will be populated here -->
+                    </div>
+                    <div id="noApprovedMessage" class="no-events-message" style="display: none;">
+                        <p>No approved events yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Ibento – Student Event Discovery Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
